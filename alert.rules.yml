@@ -1,0 +1,10 @@
+groups:
+- name: example
+  rules:
+  - alert: HighCPUUsage
+    expr: rate(node_cpu_seconds_total{mode="system"}[2m]) > 0.8
+    for: 1m
+    labels:
+      severity: warning
+    annotations:
+      summary: "High CPU detected on {{ $labels.instance }}"
